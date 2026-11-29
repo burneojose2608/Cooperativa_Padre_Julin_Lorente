@@ -1,4 +1,4 @@
-"""HU-011: recuperación de contraseña por correo (con respaldo en consola del backend)."""
+"""HU-011: recuperación temporal por código en consola del backend."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ import secrets
 from datetime import timedelta
 
 from django.conf import settings
-from django.core.mail import send_mail
 from django.db import transaction
 from django.utils import timezone
 
@@ -47,7 +46,7 @@ class ServicioRecuperacion:
 
     @staticmethod
     def _mostrar_codigo(usuario: Usuario, token: str) -> None:
-        """Respaldo local: muestra el código en la consola del backend. Nunca lo devuelve por HTTP."""
+        """Entrega temporal de práctica. Nunca usa SMTP ni devuelve el código por HTTP."""
         enlace = f"{settings.FRONTEND_URL.rstrip('/')}/restablecer?token={token}"
         print(
             f"\n===== RECUPERACIÓN DE CONTRASEÑA (práctica local) =====\n"
@@ -55,22 +54,6 @@ class ServicioRecuperacion:
             f"Enlace: {enlace}\nVigencia: {MINUTOS_VIGENCIA} minutos. Un solo uso.\n"
             "=====================================================\n",
             flush=True,
-        )
-
-    @staticmethod
-    def _enviar_correo(usuario: Usuario, token: str) -> None:
-        """Envía el enlace de recuperación al correo del usuario."""
-        enlace = f"{settings.FRONTEND_URL.rstrip('/')}/restablecer?token={token}"
-        send_mail(
-            "Recuperación de contraseña",
-            f"Hola {usuario.username},\n\n"
-            f"Usa este enlace para restablecer tu contraseña:\n{enlace}\n\n"
-            f"Código de recuperación: {token}\n"
-            f"Vigencia: {MINUTOS_VIGENCIA} minutos. Un solo uso.\n\n"
-            "Si no lo solicitaste, ignora este correo.",
-            None,
-            [usuario.correo],
-            fail_silently=False,
         )
 
     @staticmethod
@@ -93,10 +76,9 @@ class ServicioRecuperacion:
             )
         try:
             ServicioRecuperacion._mostrar_codigo(usuario, token)
-            ServicioRecuperacion._enviar_correo(usuario, token)
             resultado = "EXITO"
         except Exception:
-            log.exception("No se pudo enviar el código de recuperación")
+            log.exception("No se pudo mostrar el código de recuperación")
             resultado = "FALLO"
         AuditoriaRepository.registrar(
             accion="RECUPERAR_SOLICITUD",
