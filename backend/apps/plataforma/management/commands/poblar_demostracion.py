@@ -11,6 +11,7 @@ from apps.plataforma import models as m, negocio as n
 from apps.usuarios.models import Socio, Usuario
 from apps.usuarios.repositories import RolRepository
 from apps.usuarios.services.codigos_socio import ServicioSocios
+from ._escenarios_demostracion import poblar_escenarios
 
 
 PREFIJO = "Demo · "
@@ -21,6 +22,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--base", required=True, help="Nombre exacto de la base local autorizada.")
+        parser.add_argument("--ampliada", action="store_true", help="Incluye perfiles y recorridos con estados variados.")
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -105,5 +107,9 @@ class Command(BaseCommand):
                 inscripcion = n.inscribir(cuenta, curso.pk, acepta_requisitos=True)
                 m.Progreso.objects.create(inscripcion=inscripcion, unidad=unidad, porcentaje=100)
                 n.evaluar(cuenta, curso.pk, [0])
+
+        if options["ampliada"]:
+            with patch.object(n, "notificar"):
+                poblar_escenarios(obtener, cuenta, hoy, fin)
 
         self.stdout.write(self.style.SUCCESS(f"Demostración disponible. Nuevos registros de catálogo: {len(creados)}."))

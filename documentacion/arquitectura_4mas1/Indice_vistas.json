@@ -1,7 +1,7 @@
 ﻿{
     "proyecto":  "Plataforma de Referidos y Gamificación — Cooperativa Padre Julián Lorente",
     "modelo_eapx":  "documentacion/Modelo-negocio-Padre-Julian-Lorente.eapx",
-    "fecha_exportado":  "2026-11-30T22:09:32",
+    "fecha_exportado":  "2026-11-30T22:57:10",
     "convenciones":  {
                          "estilo_visual":  "Clásico UML 2.5 en Enterprise Architect (sin colores personalizados)",
                          "secuencias":  "Patrón estricto BCE (Actor, boundary, control, entity) con nombres trazados a Vista Lógica y código",
@@ -95,130 +95,110 @@
                                        },
                    "03_Vista_Procesos":  {
                                              "package_id":  60,
-                                             "total_secuencias":  11,
-                                             "total_actividades":  1,
+                                             "total_secuencias":  5,
+                                             "total_actividades":  5,
                                              "diagramas_secuencia":  [
                                                                          {
-                                                                             "nombre":  "D03.01_Secuencia_Registro_y_Validacion_Padron",
+                                                                             "nombre":  "D03.1_Secuencia_Identidad_y_Acceso",
                                                                              "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  165,
-                                                                             "diagram_guid":  "{34D7C2E9-C7EF-40d3-A21B-93F383B8812C}",
+                                                                             "diagram_id":  207,
+                                                                             "diagram_guid":  "{1A53AFED-2B6E-473e-874C-22F68DE4A91C}",
                                                                              "vista":  "03_Vista_Procesos",
                                                                              "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.01_Secuencia_Registro_y_Validacion_Padron.png",
-                                                                             "notas":  "CU-G26, CU-G29 | HU-001, HU-006, HU-008 | RN001, RN002, RN003, RN005"
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.1_Secuencia_Identidad_y_Acceso.png",
+                                                                             "notas":  "Caso principal: Gestionar identidad y acceso (D01.1) | CU-G26, CU-G29, CU-G01, CU-G27, CU-G28, CU-G02, CU-G17 | RN001..RN005, RN013"
                                                                          },
                                                                          {
-                                                                             "nombre":  "D03.02_Secuencia_Autenticacion_Sesion_y_Recuperacion",
+                                                                             "nombre":  "D03.2_Secuencia_Referidos_y_Campanas",
                                                                              "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  166,
-                                                                             "diagram_guid":  "{7AF044B5-BF1A-4d2e-898F-0695206CDB28}",
+                                                                             "diagram_id":  208,
+                                                                             "diagram_guid":  "{58FEB855-43CE-4f99-8AB6-EA42A4AB0C5D}",
                                                                              "vista":  "03_Vista_Procesos",
                                                                              "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.02_Secuencia_Autenticacion_Sesion_y_Recuperacion.png",
-                                                                             "notas":  "CU-G01, CU-G27, CU-G28 | HU-009, HU-010, HU-011, HU-012, HU-014, HU-015 | RN004"
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.2_Secuencia_Referidos_y_Campanas.png",
+                                                                             "notas":  "Caso principal: Gestionar referidos y campañas (D01.2) | CU-G03..G06, CU-G14..G16, CU-G18 | WhatsApp + Core automático"
                                                                          },
                                                                          {
-                                                                             "nombre":  "D03.03_Secuencia_Perfil_y_Gestion_Cuentas",
+                                                                             "nombre":  "D03.3_Secuencia_Gamificacion_y_Recompensas",
                                                                              "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  167,
-                                                                             "diagram_guid":  "{B8AFDF9D-4397-48f1-B9CC-DA885565C956}",
+                                                                             "diagram_id":  209,
+                                                                             "diagram_guid":  "{1F9E639C-CAEE-4361-95B1-64653329E036}",
                                                                              "vista":  "03_Vista_Procesos",
                                                                              "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.03_Secuencia_Perfil_y_Gestion_Cuentas.png",
-                                                                             "notas":  "CU-G02, CU-G17 | HU-002, HU-003, HU-004, HU-005, HU-007, HU-013 | RN004, RN013"
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.3_Secuencia_Gamificacion_y_Recompensas.png",
+                                                                             "notas":  "Caso principal: Gestionar gamificación y recompensas (D01.3) | CU-G30, CU-G07, CU-G31, CU-G09, CU-G20, CU-G10, CU-G21 | RN007..RN010"
                                                                          },
                                                                          {
-                                                                             "nombre":  "D03.04_Secuencia_Referidos_y_Conversion_Comercial",
+                                                                             "nombre":  "D03.4_Secuencia_Participacion_y_Comunidad",
                                                                              "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  168,
-                                                                             "diagram_guid":  "{1C54BE62-A8FA-43e5-B590-D42BD2412011}",
+                                                                             "diagram_id":  210,
+                                                                             "diagram_guid":  "{DE968268-73AA-40b0-A847-D50697AF2620}",
                                                                              "vista":  "03_Vista_Procesos",
                                                                              "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.04_Secuencia_Referidos_y_Conversion_Comercial.png",
-                                                                             "notas":  "CU-G03, CU-G04, CU-G15, CU-G16 | HU-016..HU-024, HU-032 | RN003, RN005, RN006, RN007"
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.4_Secuencia_Participacion_y_Comunidad.png",
+                                                                             "notas":  "Caso principal: Gestionar participación y comunidad (D01.4) | CU-G19, CU-G08, CU-G35, CU-G36, CU-G13, CU-G23, CU-G12, CU-G24 | Moodle COAC"
                                                                          },
                                                                          {
-                                                                             "nombre":  "D03.05_Secuencia_Campanas_y_Gamificacion",
+                                                                             "nombre":  "D03.5_Secuencia_Comunicacion_y_Reportes",
                                                                              "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  169,
-                                                                             "diagram_guid":  "{16D671E1-7951-40dd-B326-22E7FF072955}",
+                                                                             "diagram_id":  211,
+                                                                             "diagram_guid":  "{809774F3-D4E6-424c-95F8-C75FF315761A}",
                                                                              "vista":  "03_Vista_Procesos",
                                                                              "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.05_Secuencia_Campanas_y_Gamificacion.png",
-                                                                             "notas":  "CU-G06, CU-G18, CU-G07, CU-G30, CU-G31 | HU-025..HU-038 | RN007, RN008, RN013"
-                                                                         },
-                                                                         {
-                                                                             "nombre":  "D03.06_Secuencia_Capacitaciones_Talleres_y_Certificados",
-                                                                             "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  170,
-                                                                             "diagram_guid":  "{3D8E1451-8BF2-4236-902E-282FE2D622FC}",
-                                                                             "vista":  "03_Vista_Procesos",
-                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.06_Secuencia_Capacitaciones_Talleres_y_Certificados.png",
-                                                                             "notas":  "CU-G08, CU-G19 | HU-039..HU-047 | RN011"
-                                                                         },
-                                                                         {
-                                                                             "nombre":  "D03.07_Secuencia_Sorteos_Verificables",
-                                                                             "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  171,
-                                                                             "diagram_guid":  "{ABA64461-838A-4dd8-9CFB-105A362185B0}",
-                                                                             "vista":  "03_Vista_Procesos",
-                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.07_Secuencia_Sorteos_Verificables.png",
-                                                                             "notas":  "CU-G09, CU-G20 | HU-048..HU-053 | RN010, RN012, RN013, RN014"
-                                                                         },
-                                                                         {
-                                                                             "nombre":  "D03.08_Secuencia_Canje_y_Entrega_Recompensas",
-                                                                             "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  172,
-                                                                             "diagram_guid":  "{2BCFE98F-9E18-4c6e-846B-9DE7F61ED16B}",
-                                                                             "vista":  "03_Vista_Procesos",
-                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.08_Secuencia_Canje_y_Entrega_Recompensas.png",
-                                                                             "notas":  "CU-G10, CU-G21 | HU-054..HU-059 | RN007, RN009, RN013"
-                                                                         },
-                                                                         {
-                                                                             "nombre":  "D03.09_Secuencia_Contenidos_y_Notificaciones_Asincronas",
-                                                                             "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  173,
-                                                                             "diagram_guid":  "{94610994-C878-46ff-99D9-D239B46A8708}",
-                                                                             "vista":  "03_Vista_Procesos",
-                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.09_Secuencia_Contenidos_y_Notificaciones_Asincronas.png",
-                                                                             "notas":  "CU-G22, CU-G34, CU-G11, CU-G32, CU-G33 | HU-060..HU-070 | RN014"
-                                                                         },
-                                                                         {
-                                                                             "nombre":  "D03.10_Secuencia_Juegos_Retos_y_Comunidad",
-                                                                             "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  174,
-                                                                             "diagram_guid":  "{00CE3B52-5EAD-424a-81A2-F818896D9CF7}",
-                                                                             "vista":  "03_Vista_Procesos",
-                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.10_Secuencia_Juegos_Retos_y_Comunidad.png",
-                                                                             "notas":  "CU-G12, CU-G23, CU-G24 | HU-071..HU-083 | RN007, RN012, RN013"
-                                                                         },
-                                                                         {
-                                                                             "nombre":  "D03.11_Secuencia_Bienestar_y_Reportes",
-                                                                             "tipo_uml":  "Sequence",
-                                                                             "diagram_id":  175,
-                                                                             "diagram_guid":  "{DFB62287-1CBA-4ac7-9488-E09BE64A6C46}",
-                                                                             "vista":  "03_Vista_Procesos",
-                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
-                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.11_Secuencia_Bienestar_y_Reportes.png",
-                                                                             "notas":  "CU-G13, CU-G35, CU-G36, CU-G25 | HU-084..HU-091 | RN012, RN013"
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.5_Secuencia_Comunicacion_y_Reportes.png",
+                                                                             "notas":  "Caso principal: Gestionar comunicación y reportes (D01.5) | CU-G22, CU-G34, CU-G32, CU-G33, CU-G11, Chatbot, CU-G25 | RN012, RN014"
                                                                          }
                                                                      ],
                                              "diagramas_actividades":  [
                                                                            {
-                                                                               "nombre":  "D05_Diagrama_Actividades_Proceso_Integral",
+                                                                               "nombre":  "D05.1_Actividades_Identidad_y_Acceso",
                                                                                "tipo_uml":  "Activity",
-                                                                               "diagram_id":  176,
-                                                                               "diagram_guid":  "{5349F6E7-5F3D-4391-AA2E-E59E210C8407}",
+                                                                               "diagram_id":  212,
+                                                                               "diagram_guid":  "{02806517-6F83-4436-B07E-454F1AF574A8}",
                                                                                "vista":  "03_Vista_Procesos",
                                                                                "subcarpeta":  "03_Procesos/Diagramas_de_Actividades",
-                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05_Diagrama_Actividades_Proceso_Integral.png",
-                                                                               "notas":  "Flujo integral de negocio con carriles: Registro y padrón -\u003e Referidos y conversión -\u003e Puntos inmutables -\u003e Canje con reserva/aprobación -\u003e Notificaciones (CU-G26, CU-G29, CU-G01, CU-G03, CU-G04, CU-G15, CU-G16, CU-G07, CU-G10, CU-G21, CU-G11)."
+                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05.1_Actividades_Identidad_y_Acceso.png",
+                                                                               "notas":  "Proceso completo de identidad, padrón, acceso, perfil, administración de cuentas y cierre de sesión (D01.1)."
+                                                                           },
+                                                                           {
+                                                                               "nombre":  "D05.2_Actividades_Referidos_y_Campanas",
+                                                                               "tipo_uml":  "Activity",
+                                                                               "diagram_id":  213,
+                                                                               "diagram_guid":  "{C8E346F6-6837-4540-B198-B8B6E4E80508}",
+                                                                               "vista":  "03_Vista_Procesos",
+                                                                               "subcarpeta":  "03_Procesos/Diagramas_de_Actividades",
+                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05.2_Actividades_Referidos_y_Campanas.png",
+                                                                               "notas":  "Proceso completo de campañas, código de referido con WhatsApp, seguimiento y conversión automática desde Core COAC (D01.2)."
+                                                                           },
+                                                                           {
+                                                                               "nombre":  "D05.3_Actividades_Gamificacion_y_Recompensas",
+                                                                               "tipo_uml":  "Activity",
+                                                                               "diagram_id":  214,
+                                                                               "diagram_guid":  "{5D8B1F85-ECB4-44ec-9DE8-9650390A1343}",
+                                                                               "vista":  "03_Vista_Procesos",
+                                                                               "subcarpeta":  "03_Procesos/Diagramas_de_Actividades",
+                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05.3_Actividades_Gamificacion_y_Recompensas.png",
+                                                                               "notas":  "Proceso completo de reglas de puntos, niveles/insignias, sorteos verificables con hash y canjes con reserva y entrega (D01.3)."
+                                                                           },
+                                                                           {
+                                                                               "nombre":  "D05.4_Actividades_Participacion_y_Comunidad",
+                                                                               "tipo_uml":  "Activity",
+                                                                               "diagram_id":  215,
+                                                                               "diagram_guid":  "{C1419EB2-8442-43d3-B7DD-0C3D90F00561}",
+                                                                               "vista":  "03_Vista_Procesos",
+                                                                               "subcarpeta":  "03_Procesos/Diagramas_de_Actividades",
+                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05.4_Actividades_Participacion_y_Comunidad.png",
+                                                                               "notas":  "Proceso completo de capacitaciones en Moodle COAC, certificados, convenios de bienestar, juegos/retos y comunidad moderada (D01.4)."
+                                                                           },
+                                                                           {
+                                                                               "nombre":  "D05.5_Actividades_Comunicacion_y_Reportes",
+                                                                               "tipo_uml":  "Activity",
+                                                                               "diagram_id":  216,
+                                                                               "diagram_guid":  "{EFB42ADF-099F-4ff4-A201-1B813E76ADCE}",
+                                                                               "vista":  "03_Vista_Procesos",
+                                                                               "subcarpeta":  "03_Procesos/Diagramas_de_Actividades",
+                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05.5_Actividades_Comunicacion_y_Reportes.png",
+                                                                               "notas":  "Proceso completo de publicación editorial, notificaciones asíncronas, consultas al Chatbot y reportes gerenciales enmascarados (D01.5)."
                                                                            }
                                                                        ]
                                          },
