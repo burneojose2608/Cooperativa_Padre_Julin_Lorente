@@ -1,0 +1,241 @@
+﻿{
+    "proyecto":  "Plataforma de Referidos y Gamificación — Cooperativa Padre Julián Lorente",
+    "modelo_eapx":  "documentacion/Modelo-negocio-Padre-Julian-Lorente.eapx",
+    "fecha_exportado":  "2026-11-30T22:09:32",
+    "convenciones":  {
+                         "estilo_visual":  "Clásico UML 2.5 en Enterprise Architect (sin colores personalizados)",
+                         "secuencias":  "Patrón estricto BCE (Actor, boundary, control, entity) con nombres trazados a Vista Lógica y código",
+                         "exclusiones":  [
+                                             "04_Vista_Desarrollo (sin diagramas de Componentes ni Paquetes)",
+                                             "05_Vista_Fisica (vacía, sin diagrama de Despliegue)"
+                                         ]
+                     },
+    "vistas":  {
+                   "01_Vista_Escenarios":  {
+                                               "package_id":  7,
+                                               "carpeta":  "01_Escenarios",
+                                               "total":  6,
+                                               "diagramas":  [
+                                                                 {
+                                                                     "nombre":  "D01.1_Identidad_y_Acceso",
+                                                                     "tipo_uml":  "Use Case",
+                                                                     "diagram_id":  194,
+                                                                     "diagram_guid":  "{79A6C867-E4A2-4116-A64E-700C87D53972}",
+                                                                     "vista":  "01_Vista_Escenarios",
+                                                                     "subcarpeta":  "01_Escenarios",
+                                                                     "archivo_png":  "01_Escenarios/D01.1_Identidad_y_Acceso.png",
+                                                                     "notas":  "Casos de uso específicos de: Gestionar identidad y acceso (RF-01, RF-02). Reutiliza elementos trazados con «include» y «extend»."
+                                                                 },
+                                                                 {
+                                                                     "nombre":  "D01.2_Referidos_y_Campanas",
+                                                                     "tipo_uml":  "Use Case",
+                                                                     "diagram_id":  196,
+                                                                     "diagram_guid":  "{78D9F1B0-21BD-4f51-9763-ABDCE73E7B6F}",
+                                                                     "vista":  "01_Vista_Escenarios",
+                                                                     "subcarpeta":  "01_Escenarios",
+                                                                     "archivo_png":  "01_Escenarios/D01.2_Referidos_y_Campanas.png",
+                                                                     "notas":  "Casos de uso específicos de: Gestionar referidos y campañas (RF-03, RF-04). Reutiliza elementos trazados con «include» y «extend»."
+                                                                 },
+                                                                 {
+                                                                     "nombre":  "D01.3_Gamificacion_y_Recompensas",
+                                                                     "tipo_uml":  "Use Case",
+                                                                     "diagram_id":  198,
+                                                                     "diagram_guid":  "{64E4E6C1-67A1-4dc4-BF85-99D14704B55B}",
+                                                                     "vista":  "01_Vista_Escenarios",
+                                                                     "subcarpeta":  "01_Escenarios",
+                                                                     "archivo_png":  "01_Escenarios/D01.3_Gamificacion_y_Recompensas.png",
+                                                                     "notas":  "Casos de uso específicos de: Gestionar gamificación y recompensas (RF-05, RF-07, RF-08). Reutiliza elementos trazados con «include» y «extend»."
+                                                                 },
+                                                                 {
+                                                                     "nombre":  "D01.4_Participacion_y_Comunidad",
+                                                                     "tipo_uml":  "Use Case",
+                                                                     "diagram_id":  200,
+                                                                     "diagram_guid":  "{D30170A6-BEA7-4c4f-807C-772ED4713668}",
+                                                                     "vista":  "01_Vista_Escenarios",
+                                                                     "subcarpeta":  "01_Escenarios",
+                                                                     "archivo_png":  "01_Escenarios/D01.4_Participacion_y_Comunidad.png",
+                                                                     "notas":  "Casos de uso específicos de: Gestionar participación y comunidad (RF-06, RF-11, RF-12, RF-13). Reutiliza elementos trazados con «include» y «extend»."
+                                                                 },
+                                                                 {
+                                                                     "nombre":  "D01.5_Comunicacion_y_Reportes",
+                                                                     "tipo_uml":  "Use Case",
+                                                                     "diagram_id":  202,
+                                                                     "diagram_guid":  "{1CE09BA3-6B42-4d92-9852-4E3676A61513}",
+                                                                     "vista":  "01_Vista_Escenarios",
+                                                                     "subcarpeta":  "01_Escenarios",
+                                                                     "archivo_png":  "01_Escenarios/D01.5_Comunicacion_y_Reportes.png",
+                                                                     "notas":  "Casos de uso específicos de: Gestionar comunicación y reportes (RF-09, RF-10, RF-14). Reutiliza elementos trazados con «include» y «extend»."
+                                                                 },
+                                                                 {
+                                                                     "nombre":  "D01_Diagrama_Casos_de_Uso",
+                                                                     "tipo_uml":  "Use Case",
+                                                                     "diagram_id":  193,
+                                                                     "diagram_guid":  "{E41A7067-3A7E-483e-8DEE-E165D59390C2}",
+                                                                     "vista":  "01_Vista_Escenarios",
+                                                                     "subcarpeta":  "01_Escenarios",
+                                                                     "archivo_png":  "01_Escenarios/D01_Diagrama_Casos_de_Uso.png",
+                                                                     "notas":  "Diagrama de casos de uso general consolidado en 5 capacidades de alto nivel (doble clic compuesto abre D01.1..D01.5). Actores humanos a la izquierda con herencia a Persona usuaria; sistemas externos «sistema» a la derecha."
+                                                                 }
+                                                             ]
+                                           },
+                   "02_Vista_Logica":  {
+                                           "package_id":  34,
+                                           "carpeta":  "02_Logica",
+                                           "total":  1,
+                                           "diagramas":  [
+                                                             {
+                                                                 "nombre":  "D02_Diagrama_de_Clases",
+                                                                 "tipo_uml":  "Logical",
+                                                                 "vista":  "02_Vista_Logica",
+                                                                 "subcarpeta":  "02_Logica",
+                                                                 "archivo_png":  "02_Logica/D02_Diagrama_de_Clases.png",
+                                                                 "notas":  "Diagrama de clases unificado directamente en la raíz de 02_Vista_Logica."
+                                                             }
+                                                         ]
+                                       },
+                   "03_Vista_Procesos":  {
+                                             "package_id":  60,
+                                             "total_secuencias":  11,
+                                             "total_actividades":  1,
+                                             "diagramas_secuencia":  [
+                                                                         {
+                                                                             "nombre":  "D03.01_Secuencia_Registro_y_Validacion_Padron",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  165,
+                                                                             "diagram_guid":  "{34D7C2E9-C7EF-40d3-A21B-93F383B8812C}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.01_Secuencia_Registro_y_Validacion_Padron.png",
+                                                                             "notas":  "CU-G26, CU-G29 | HU-001, HU-006, HU-008 | RN001, RN002, RN003, RN005"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.02_Secuencia_Autenticacion_Sesion_y_Recuperacion",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  166,
+                                                                             "diagram_guid":  "{7AF044B5-BF1A-4d2e-898F-0695206CDB28}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.02_Secuencia_Autenticacion_Sesion_y_Recuperacion.png",
+                                                                             "notas":  "CU-G01, CU-G27, CU-G28 | HU-009, HU-010, HU-011, HU-012, HU-014, HU-015 | RN004"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.03_Secuencia_Perfil_y_Gestion_Cuentas",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  167,
+                                                                             "diagram_guid":  "{B8AFDF9D-4397-48f1-B9CC-DA885565C956}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.03_Secuencia_Perfil_y_Gestion_Cuentas.png",
+                                                                             "notas":  "CU-G02, CU-G17 | HU-002, HU-003, HU-004, HU-005, HU-007, HU-013 | RN004, RN013"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.04_Secuencia_Referidos_y_Conversion_Comercial",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  168,
+                                                                             "diagram_guid":  "{1C54BE62-A8FA-43e5-B590-D42BD2412011}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.04_Secuencia_Referidos_y_Conversion_Comercial.png",
+                                                                             "notas":  "CU-G03, CU-G04, CU-G15, CU-G16 | HU-016..HU-024, HU-032 | RN003, RN005, RN006, RN007"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.05_Secuencia_Campanas_y_Gamificacion",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  169,
+                                                                             "diagram_guid":  "{16D671E1-7951-40dd-B326-22E7FF072955}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.05_Secuencia_Campanas_y_Gamificacion.png",
+                                                                             "notas":  "CU-G06, CU-G18, CU-G07, CU-G30, CU-G31 | HU-025..HU-038 | RN007, RN008, RN013"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.06_Secuencia_Capacitaciones_Talleres_y_Certificados",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  170,
+                                                                             "diagram_guid":  "{3D8E1451-8BF2-4236-902E-282FE2D622FC}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.06_Secuencia_Capacitaciones_Talleres_y_Certificados.png",
+                                                                             "notas":  "CU-G08, CU-G19 | HU-039..HU-047 | RN011"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.07_Secuencia_Sorteos_Verificables",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  171,
+                                                                             "diagram_guid":  "{ABA64461-838A-4dd8-9CFB-105A362185B0}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.07_Secuencia_Sorteos_Verificables.png",
+                                                                             "notas":  "CU-G09, CU-G20 | HU-048..HU-053 | RN010, RN012, RN013, RN014"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.08_Secuencia_Canje_y_Entrega_Recompensas",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  172,
+                                                                             "diagram_guid":  "{2BCFE98F-9E18-4c6e-846B-9DE7F61ED16B}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.08_Secuencia_Canje_y_Entrega_Recompensas.png",
+                                                                             "notas":  "CU-G10, CU-G21 | HU-054..HU-059 | RN007, RN009, RN013"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.09_Secuencia_Contenidos_y_Notificaciones_Asincronas",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  173,
+                                                                             "diagram_guid":  "{94610994-C878-46ff-99D9-D239B46A8708}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.09_Secuencia_Contenidos_y_Notificaciones_Asincronas.png",
+                                                                             "notas":  "CU-G22, CU-G34, CU-G11, CU-G32, CU-G33 | HU-060..HU-070 | RN014"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.10_Secuencia_Juegos_Retos_y_Comunidad",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  174,
+                                                                             "diagram_guid":  "{00CE3B52-5EAD-424a-81A2-F818896D9CF7}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.10_Secuencia_Juegos_Retos_y_Comunidad.png",
+                                                                             "notas":  "CU-G12, CU-G23, CU-G24 | HU-071..HU-083 | RN007, RN012, RN013"
+                                                                         },
+                                                                         {
+                                                                             "nombre":  "D03.11_Secuencia_Bienestar_y_Reportes",
+                                                                             "tipo_uml":  "Sequence",
+                                                                             "diagram_id":  175,
+                                                                             "diagram_guid":  "{DFB62287-1CBA-4ac7-9488-E09BE64A6C46}",
+                                                                             "vista":  "03_Vista_Procesos",
+                                                                             "subcarpeta":  "03_Procesos/Diagramas_de_Secuencia",
+                                                                             "archivo_png":  "03_Procesos/Diagramas_de_Secuencia/D03.11_Secuencia_Bienestar_y_Reportes.png",
+                                                                             "notas":  "CU-G13, CU-G35, CU-G36, CU-G25 | HU-084..HU-091 | RN012, RN013"
+                                                                         }
+                                                                     ],
+                                             "diagramas_actividades":  [
+                                                                           {
+                                                                               "nombre":  "D05_Diagrama_Actividades_Proceso_Integral",
+                                                                               "tipo_uml":  "Activity",
+                                                                               "diagram_id":  176,
+                                                                               "diagram_guid":  "{5349F6E7-5F3D-4391-AA2E-E59E210C8407}",
+                                                                               "vista":  "03_Vista_Procesos",
+                                                                               "subcarpeta":  "03_Procesos/Diagramas_de_Actividades",
+                                                                               "archivo_png":  "03_Procesos/Diagramas_de_Actividades/D05_Diagrama_Actividades_Proceso_Integral.png",
+                                                                               "notas":  "Flujo integral de negocio con carriles: Registro y padrón -\u003e Referidos y conversión -\u003e Puntos inmutables -\u003e Canje con reserva/aprobación -\u003e Notificaciones (CU-G26, CU-G29, CU-G01, CU-G03, CU-G04, CU-G15, CU-G16, CU-G07, CU-G10, CU-G21, CU-G11)."
+                                                                           }
+                                                                       ]
+                                         },
+                   "04_Vista_Desarrollo":  {
+                                               "package_id":  62,
+                                               "estado":  "Omitida por instrucción explícita del usuario (sin diagramas de Componentes ni Paquetes)",
+                                               "diagramas":  [
+
+                                                             ]
+                                           },
+                   "05_Vista_Fisica":  {
+                                           "package_id":  63,
+                                           "carpeta":  "05_Fisica",
+                                           "estado":  "Vacía por instrucción explícita del usuario (sin diagrama de Despliegue)",
+                                           "diagramas":  [
+
+                                                         ]
+                                       }
+               }
+}
