@@ -2,6 +2,8 @@
 
 ## Trabajo realizado
 
+- [x] Ampliar T-012 y RNF-23 con datos sintéticos repetibles para referidos, formación, canjes, moderación, sorteos y reportes. Las dos pruebas de demostración pasaron en PostgreSQL aislado. La ampliación operativa se aplicó tras verificar un respaldo local y una segunda ejecución no agregó filas. Se comprobó por API la visibilidad de los resultados del sorteo para Socio.
+
 - [x] Unificar encabezados, tarjetas, tablas, formularios y estados de foco en el panel por roles. Mejorar el indicador de notificaciones y la presentación de catálogos compartidos. Verificación local con 67 pruebas Vitest y compilación Vite. Se conserva la verificación transversal en navegadores y accesibilidad de T-041 y T-042.
 
 - [x] Conservar el backlog original y sus 150 ítems, sprints y relaciones padre.

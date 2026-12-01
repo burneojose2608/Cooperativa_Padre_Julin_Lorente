@@ -129,7 +129,13 @@ export function Catalogo({ recurso }) {
     : undefined}>
     {gestion && <button className="boton" onClick={() => setEditor({})}>Crear {etiqueta(recurso.toLowerCase())}</button>}
   </TituloPagina>
-    <Aviso error={r.error || op.error} mensaje={op.mensaje} />{resultado && <p role="status">{resultado}</p>}
+    <Aviso error={r.error || op.error} mensaje={op.mensaje} />
+    {resultado && <div className="neg-resultado" role="status">{resultado}</div>}
+    {seleccion?.preguntas && <Cuestionario titulo={seleccion.juego} tipo={seleccion.tipo} preguntas={seleccion.preguntas} enviar={async (respuestas) => {
+      let respuesta; if (await op.ejecutar(async () => { respuesta = await api.postProtegido(`${BASE}partidas/${seleccion.id}/finalizar/`, { respuestas }); })) {
+        setResultado(`Puntuación: ${respuesta.puntuacion} / 100`); setSeleccion(null);
+      }
+    }} cancelar={() => setSeleccion(null)} ocupado={op.ocupado} />}
     {editor && <Tarjeta titulo={editor.id ? "Editar" : "Nuevo registro"}><Formulario key={editor.id || "nuevo"}
       campos={r.datos.campos} inicial={editor} guardar={guardar} cancelar={() => setEditor(null)} ocupado={op.ocupado} /></Tarjeta>}
     {confirmacion && <Tarjeta titulo={catalogoFormacion ? "Confirmar inscripción" : "Confirmar operación"}><form className="s2-form" onSubmit={(e) => { e.preventDefault(); accion(confirmacion.item, confirmacion.accion,
@@ -164,7 +170,11 @@ export function Catalogo({ recurso }) {
         </div>
       </article>
       : <Tarjeta key={item.id} titulo={item.nombre || item.titulo || item.entidad || item.objetivo || item.concepto}>
-      {item.estado && <p className="etiqueta">{etiqueta(item.estado)}</p>}{item.concepto && <p>{item.concepto} · {item.importe}</p>}
+      <div className="neg-badges">
+        {item.estado && <span className="etiqueta">{etiqueta(item.estado)}</span>}
+        {recurso === "juegos" && item.tipo && <span className="etiqueta etiqueta--tipo">{etiqueta(item.tipo.toLowerCase())}</span>}
+      </div>
+      {item.concepto && <p>{item.concepto} · {item.importe}</p>}
       {(item.descripcion || item.instrucciones || item.condiciones) && <p>{item.descripcion || item.instrucciones || item.condiciones}</p>}
       {item.descripcion && item.condiciones && <p>{item.condiciones}</p>}
       {item.entidad_convenio && <p>Convenio: {item.entidad_convenio}</p>}
@@ -192,26 +202,50 @@ export function Catalogo({ recurso }) {
         {!gestion && recurso === "juegos" && <button className="boton boton--amarillo neg-btn" disabled={op.ocupado || item.intentos_restantes === 0 || Boolean(seleccion?.preguntas)} onClick={() => accion(item, "iniciar")}>Iniciar partida</button>}
       </div>
     </Tarjeta>)}</div>
-    {seleccion?.preguntas && <Cuestionario titulo={seleccion.juego} tipo={seleccion.tipo} preguntas={seleccion.preguntas} enviar={async (respuestas) => {
-      let respuesta; if (await op.ejecutar(async () => { respuesta = await api.postProtegido(`${BASE}partidas/${seleccion.id}/finalizar/`, { respuestas }); })) {
-        setResultado(`Puntuación: ${respuesta.puntuacion} / 100`); setSeleccion(null);
-      }
-    }} ocupado={op.ocupado} />}
     {seleccion?.participantes && <Participantes recurso={recurso} id={seleccion.participantes} />}
   </>;
 }
 
-export function Cuestionario({ titulo, tipo, preguntas, enviar, ocupado }) {
+const TIPOS_JUEGO = { TRIVIA: "Trivia", VERDADERO_FALSO: "Verdadero o falso", EMPAREJAR: "Emparejar" };
+
+export function Cuestionario({ titulo, tipo, preguntas, enviar, cancelar, ocupado }) {
   const [respuestas, setRespuestas] = useState({});
-  return <Tarjeta titulo={titulo || "Evaluación"}><form className="s2-form" onSubmit={(e) => { e.preventDefault(); enviar(preguntas.map((_, i) => respuestas[i])); }}>
-    {preguntas.map((p, i) => <fieldset key={i}><legend>{i + 1}. {p.enunciado}</legend>{tipo === "EMPAREJAR"
-      ? <select required aria-label={p.enunciado} value={respuestas[i] ?? ""} onChange={(e) => setRespuestas((d) => ({ ...d, [i]: Number(e.target.value) }))}>
-        <option value="">Selecciona el concepto correspondiente</option>{p.opciones.map((o, j) => <option key={j} value={j}>{o}</option>)}</select>
-      : p.opciones.map((o, j) =>
-      <label className="neg-respuesta" key={j}><input type="radio" name={`pregunta-${i}`} required checked={respuestas[i] === j}
-        onChange={() => setRespuestas((d) => ({ ...d, [i]: j }))} />{o}</label>)}</fieldset>)}
-    <button className="boton" disabled={ocupado}>Enviar respuestas</button>
-  </form></Tarjeta>;
+  const respondidas = Object.keys(respuestas).length;
+  const porcentaje = preguntas.length ? Math.round((respondidas / preguntas.length) * 100) : 0;
+
+  return <section className="neg-cuestionario" aria-label={titulo || "Evaluación"}>
+    <header className="neg-cuestionario__cabecera">
+      <div>
+        {tipo && <span className="neg-cuestionario__tipo">{TIPOS_JUEGO[tipo] || etiqueta(tipo.toLowerCase())}</span>}
+        <h2>{titulo || "Evaluación"}</h2>
+      </div>
+      <div className="neg-cuestionario__progreso">
+        <span>{respondidas} de {preguntas.length} respondidas</span>
+        <div className="neg-cuestionario__barra" aria-hidden="true"><span style={{ width: `${porcentaje}%` }} /></div>
+      </div>
+    </header>
+    <form className="neg-cuestionario__form" onSubmit={(e) => { e.preventDefault(); enviar(preguntas.map((_, i) => respuestas[i])); }}>
+      {preguntas.map((p, i) => <fieldset className="neg-cuestionario__pregunta" key={i}>
+        <legend><span className="neg-cuestionario__num">{i + 1}</span> {p.enunciado}</legend>
+        {tipo === "EMPAREJAR"
+          ? <select className="neg-select" required aria-label={p.enunciado} value={respuestas[i] ?? ""} onChange={(e) => setRespuestas((d) => ({ ...d, [i]: Number(e.target.value) }))}>
+            <option value="">Selecciona el concepto correspondiente</option>
+            {p.opciones.map((o, j) => <option key={j} value={j}>{o}</option>)}
+          </select>
+          : <div className="neg-cuestionario__opciones">
+            {p.opciones.map((o, j) => <label className={`neg-respuesta${respuestas[i] === j ? " neg-respuesta--activa" : ""}`} key={j}>
+              <input type="radio" name={`pregunta-${i}`} required checked={respuestas[i] === j}
+                onChange={() => setRespuestas((d) => ({ ...d, [i]: j }))} />
+              <span>{o}</span>
+            </label>)}
+          </div>}
+      </fieldset>)}
+      <div className="neg-cuestionario__pie">
+        <button className="boton boton--amarillo" disabled={ocupado}>Enviar respuestas</button>
+        {cancelar && <button className="boton boton--claro" type="button" disabled={ocupado} onClick={cancelar}>Cerrar</button>}
+      </div>
+    </form>
+  </section>;
 }
 
 function Aula({ id, volver }) {
